@@ -2,11 +2,13 @@
 ```c
 void party_get_pkx(char* data, int slot);
 void sav_get_pkx(char* data, int box, int slot);
+char* bank_get_pkx(enum Generation* type, int box, int slot);
 ```
 Read Pkm data into a variable
 - `char* data`: pointer to an existing variable to write the Pokémon data to
 - `slot`: 0-indexed slot within the party or box to read the Pokémon from
 - `box`: 0-indexed box number the Pokémon should be read from
+`bank_get_pkx` returns the Pokémon data and writes the generation to the provided pointer.
 
 
 ```c
