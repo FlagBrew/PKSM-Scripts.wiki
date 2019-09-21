@@ -2,14 +2,25 @@
 ```c
 void party_get_pkx(char* data, int slot);
 void sav_get_pkx(char* data, int box, int slot);
-char* bank_get_pkx(enum Generation* type, int box, int slot);
 ```
 Read Pkm data into a variable
 - `char* data`: pointer to an existing variable to write the Pokémon data to
-- `slot`: 0-indexed slot within the party or box to read the Pokémon from
-- `box`: 0-indexed box number the Pokémon should be read from
+- `int slot`: 0-indexed slot within the party or box to read the Pokémon from
+- `int box`: 0-indexed box number the Pokémon should be read from
 
-`bank_get_pkx` returns the Pokémon data and writes the generation to the provided pointer.
+> `sav_get_pkx` requires [`sav_box_decrypt`](Save-Functions#box-data-encryption) to have already been used
+
+
+```c
+char* bank_get_pkx(enum Generation* type, int box, int slot);
+```
+Returns data of the Pokémon in the provided box and slot of the currently active bank
+- `enum Generation* type`: pointer to a variable to hold the generation of the Pokémon read from bank
+- `int box`: 0-indexed box number the Pokémon should be read from
+- `int slot`: 0-indexed slot within the box to read the Pokémon from
+- The returned `char*` needs to be manually freed
+
+> `bank_get_pkx` was added after v7.0.1
 
 
 ```c
@@ -20,9 +31,9 @@ void bank_inject_pkx(char* data, enum Generation type, int box, int slot);
 Storing pkm data from a variable into the party, PC boxes, or PKSM bank
 - `char* data`: pointer to an existing variable to write the Pokémon data from
 - `enum Generation type`: which generation the data comes from, so that it can be properly written
-- `slot`: 0-indexed slot within the party or box to inject to
-- `box`: 0-indexed box number the Pokémon should be injected into
-- `doTradeEdits`: whether PKSM should apply appropriate trade logic (`1`) or not (`0`)
+- `int slot`: 0-indexed slot within the party or box to inject to
+- `int box`: 0-indexed box number the Pokémon should be injected into
+- `int doTradeEdits`: whether PKSM should apply appropriate trade logic (`1`) or not (`0`)
 
 
 ```c

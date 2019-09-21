@@ -6,6 +6,7 @@
 - **Scripting API**
     - [GUI Functions](GUI-Functions)
     - [Config Reading Functions](Config-Reading-Functions)
+    - [Environment Info Functions](Environment-Info-Functions)
     - [Networking Functions](Networking-Functions)
     - [PKX Editing Functions](Pkx-Editing-Functions)
     - [Save Access Functions](Save-Functions)

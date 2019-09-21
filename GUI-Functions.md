@@ -98,3 +98,11 @@ int gui_boxes(int* fromStorage, int* box, int* slot, int doCrypt);
 - Returns `0` if a selection was successfully made
 
 ![gui_boxes](https://i.imgur.com/5qwOewI.png)
+
+
+```c
+void bank_select();
+```
+Brings up the same bank selection screen as seen when changing banks in Storage.
+
+> `bank_select` added after v7.0.1

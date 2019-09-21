@@ -75,6 +75,24 @@ int pokePick = gui_menu_6x5("Choose Honey Tree Pokémon", optNum, &treePokes[0],
 When something depends on the generation being worked with (sprites, data structure, etc.), use one of these. The example usage code comes from the [DPPT Honey Tree](https://github.com/FlagBrew/PKSM-Scripts/blob/master/src/universal/DPPt%20-%20Honey%20Tree%20Manipulator.c) script, though there are other examples available in the [repo](https://github.com/FlagBrew/PKSM-Scripts/tree/master/src).
 
 
+### Pouch
+```c
+enum Pouch {
+    NormalItem,
+    KeyItem,
+    TM,
+    Mail,
+    Medicine,
+    Berry,
+    Ball,
+    Battle,
+    Candy,
+    ZCrystals
+};
+```
+Using API functions that work with the player's bag requires using one of these to specify which pouch to work with.
+
+
 ## Tips and Tricks
 - Avoid allocating arrays based a size stored in a variable (for instance `char buffer[size];`). Use something along the lines of `char* buffer = malloc(size);` instead and free the pointer after use.
 
