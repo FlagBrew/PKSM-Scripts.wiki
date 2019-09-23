@@ -7,9 +7,11 @@ These changes have been made to PKSM (as of the latest commits) but have not yet
 - Added: `bank_get_size`
 - Added: `bank_select`
 - Added: `bank_get_pkx`
+- Added: `sav_check_value`
 - Fixed: `party_inject_pkx` now updates the dex in LGPE
 - Changed: `gui_warn` and `gui_choice` now take only 1 string argument instead of 2
 - Changed: `cfg_default_day`, `cfg_default_month`, and `cfg_default_year` now return current date instead of 0 if config is set to 0
+- Changed: some enum values removed from `sav_get_max`
 - Removed: `string_to_gen_4`
 - Removed: `g4_strlen`
 
