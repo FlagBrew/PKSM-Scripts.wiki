@@ -24,11 +24,6 @@ enum SAV_MaxField {
     MAX_SLOTS,
     MAX_BOXES,
     MAX_WONDER_CARDS,
-    MAX_SPECIES,
-    MAX_MOVE,
-    MAX_ITEM,
-    MAX_ABILITY,
-    MAX_BALL,
     MAX_FORM,
     MAX_IN_POUCH
 };
@@ -41,6 +36,24 @@ int maxMedicine = sav_get_max(MAX_IN_POUCH, Medicine);
 Used to get max values associated with the currently loaded save. Most fields will not require a second argument. Notable caveats and arguments are:
 - `MAX_FORM`: Requires a species number as an argument
 - `MAX_IN_POUCH`: Returns the maximum amount of items for the save. Requires an `enum Pouch` (see [General Enums and Structs: Pouch](PicoC-Basics#pouch)).
+
+
+```c
+int sav_check_value(enum SAV_CheckValue field, int value);
+
+enum SAV_CheckValue {
+    SAV_VALUE_SPECIES,
+    SAV_VALUE_MOVE,
+    SAV_VALUE_ITEM,
+    SAV_VALUE_ABILITY,
+    SAV_VALUE_BALL
+};
+
+// example usage
+int isPikachuAvailable = sav_check_value(SAV_VALUE_SPECIES, 25);
+int isMasterBallAvailable = sav_check_value(SAV_VALUE_ITEM, 1);
+```
+Used to test whether certain values are valid for the loaded save. Returns 1 if it is available, 0 if not.
 
 
 ## Bank Info
