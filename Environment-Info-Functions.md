@@ -1,5 +1,6 @@
 ## Save Info
 Gen 4 save files store 2 sets of save data (current and backup), broken up into 3 blocks apiece and the blocks can be mixed up within the file. A Gen 4 save file could look like the following:
+
 - Save data 1 (starting at `0x0`): backup general block, current storage block, backup HoF block
 - Save data 2 (starting at `0x40000`): current general block, backup storage block, current HoF block
 
@@ -29,11 +30,12 @@ enum SAV_MaxField {
 };
 
 // example usage
-int totalSpecies = sav_get_max(MAX_SPECIES);
+int totalBoxSlots = sav_get_max(MAX_SLOTS);
 int pikachuForms = sav_get_max(MAX_FORM, 25);
 int maxMedicine = sav_get_max(MAX_IN_POUCH, Medicine);
 ```
 Used to get max values associated with the currently loaded save. Most fields will not require a second argument. Notable caveats and arguments are:
+
 - `MAX_FORM`: Requires a species number as an argument
 - `MAX_IN_POUCH`: Returns the maximum amount of items for the save. Requires an `enum Pouch` (see [General Enums and Structs: Pouch](PicoC-Basics#pouch)).
 
@@ -53,7 +55,17 @@ enum SAV_CheckValue {
 int isPikachuAvailable = sav_check_value(SAV_VALUE_SPECIES, 25);
 int isMasterBallAvailable = sav_check_value(SAV_VALUE_ITEM, 1);
 ```
-Used to test whether certain values are valid for the loaded save. Returns 1 if it is available, 0 if not.
+Used to test whether certain values are valid for the loaded save.
+
+- Returns 1 if it is available, 0 if not.
+- What to use for `value` depends on what you use for `field`:
+    - `SAV_VALUE_SPECIES`: use Pokémon's National dex number
+    - `SAV_VALUE_MOVE`: 0-indexed number based on the order in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/moves.txt)
+    - `SAV_VALUE_ITEM`: 0-indexed number based on the order in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/items.txt)
+    - `SAV_VALUE_ABILITY`: 1-indexed number based on the order in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/abilities.txt)
+    - `SAV_VALUE_BALL`: 1-indexed number based on the order in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/balls.txt)
+
+> Added after v7.0.1
 
 
 ## Bank Info
