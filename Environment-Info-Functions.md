@@ -59,11 +59,11 @@ Used to test whether certain values are valid for the loaded save.
 
 - Returns 1 if it is available, 0 if not.
 - What to use for `value` depends on what you use for `field`:
-    - `SAV_VALUE_SPECIES`: use Pokémon's National dex number
-    - `SAV_VALUE_MOVE`: 0-indexed number based on the order in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/moves.txt)
-    - `SAV_VALUE_ITEM`: 0-indexed number based on the order in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/items.txt)
-    - `SAV_VALUE_ABILITY`: 1-indexed number based on the order in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/abilities.txt)
-    - `SAV_VALUE_BALL`: 1-indexed number based on the order in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/balls.txt)
+    - `SAV_VALUE_SPECIES`: use Pokémon's National dex number. Zero is considered invalid
+    - `SAV_VALUE_MOVE`: 0-indexed number based on the order in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/moves.txt). Zero is considered valid
+    - `SAV_VALUE_ITEM`: 0-indexed number based on the order in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/items.txt). Zero is considered valid
+    - `SAV_VALUE_ABILITY`: 0-indexed number based on the order in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/abilities.txt). Zero is considered invalid.
+    - `SAV_VALUE_BALL`: 1-indexed number based on the order in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/balls.txt). Zero is considered invalid
 
 > Added after v7.0.1
 
