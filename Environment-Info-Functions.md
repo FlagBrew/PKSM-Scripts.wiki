@@ -59,11 +59,12 @@ Used to test whether certain values are valid for the loaded save.
 
 - Returns 1 if it is available, 0 if not.
 - What to use for `value` depends on what you use for `field`:
-    - `SAV_VALUE_SPECIES`: use Pokémon's National dex number. Zero is considered invalid
-    - `SAV_VALUE_MOVE`: 0-indexed number based on the order in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/moves.txt). Zero is considered valid
-    - `SAV_VALUE_ITEM`: 0-indexed number based on the order in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/items.txt). Zero is considered valid
-    - `SAV_VALUE_ABILITY`: 0-indexed number based on the order in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/abilities.txt). Zero is considered invalid.
-    - `SAV_VALUE_BALL`: 1-indexed number based on the order in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/balls.txt). Zero is considered invalid
+    - `SAV_VALUE_SPECIES`: use Pokémon's National dex number
+    - `SAV_VALUE_MOVE`: get the move's line number in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/moves.txt) and subtract 1
+    - `SAV_VALUE_ITEM`: get the item's line number in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/items.txt) and subtract 1
+    - `SAV_VALUE_ABILITY`: get the ability's line number in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/abilities.txt) and subtract 1
+    - `SAV_VALUE_BALL`: use the ball's line number in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/balls.txt)
+- `0` should *not* be used for `value`. While it is valid for some `field`s, in those cases it corresponds to "none" which is pointless to check for being valid.
 
 > Added after v7.0.1
 
