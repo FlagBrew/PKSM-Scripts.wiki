@@ -27,7 +27,7 @@ Feel free to remove any of the variable declarations you don't need, or use diff
 ## `main` Arguments
 - `argc` is useless in scripts -- leave it in the parameters list for `main` but otherwise ignore it
 - `argv`
-    - `argv[0]` pointer to save data, converted to int, passed as text
+    - `argv[0]` pointer to save data
     - `argv[1]` save data length (int passed as text)
     - `argv[2]` save's game version (game's index number as found in a Pokémon's *source/origin game* field)
 
