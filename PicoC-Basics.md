@@ -11,7 +11,7 @@ Here is the simplest skeleton of a picoC PKSM script
 
 int main(int argc, char **argv)
 {
-    unsigned char *saveData = (unsigned char *)atoi(argv[0]);
+    unsigned char *saveData = (unsigned char *)argv[0];
     int saveLength = atoi(argv[1]);
     unsigned char version = *argv[2];
 
