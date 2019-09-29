@@ -12,6 +12,7 @@ These changes have been made to PKSM (as of the latest commits) but have not yet
 - Changed: `gui_warn` and `gui_choice` now take only 1 string argument instead of 2
 - Changed: `cfg_default_day`, `cfg_default_month`, and `cfg_default_year` now return current date instead of 0 if config is set to 0
 - Changed: some enum values removed from `sav_get_max`
+- Changed: the first parameter passed in argv is now a proper pointer to save data instead of a string containing the integer value of said pointer
 - Removed: `string_to_gen_4`
 - Removed: `g4_strlen`
 
