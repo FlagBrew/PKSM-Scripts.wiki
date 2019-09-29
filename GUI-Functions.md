@@ -10,7 +10,7 @@ void gui_warn(char* warning);
 ```
 `gui_warn` is for showing users a simple message
 - only allows the user to exit with `A`.
-- In PKSM v7.0.1and below, use of newlines (`\n`) is not advised in the arguments of this function.
+- In PKSM v7.0.1 and below, use of newlines (`\n`) is not advised in the arguments of this function.
 - After PKSM v7.0.1, newlines (`\n`) are allowed but testing of looks should be done if using more than one.
 
 > "Warn" is somewhat of a misnomer -- it was originally made to warn users that something wrong or unexpected happened, but can be used to show any simple information to the user
