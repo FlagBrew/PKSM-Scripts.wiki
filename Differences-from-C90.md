@@ -30,7 +30,7 @@ A few macros are pre-defined:
 - **BIG_ENDIAN** - is 1 on big-endian architectures or 0 on little-endian architectures
 
 ### Function pointers
-Pointers to functions are currently not supported.
+Pointers to functions should be supported. If any issues are encountered, bring them up on the PKSM repository.
 
 ### Storage classes
 Many of the storage classes in C90 really only have meaning in a compiler so they're not implemented in picoC. This includes: static, extern, volatile, register and auto. They're recognised but currently ignored.
