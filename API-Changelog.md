@@ -3,18 +3,19 @@ This page lists scripting API changes categorized by their associated PKSM relea
 ### Nightly
 These changes have been made to PKSM (as of the latest commits) but have not yet appeared in a public release
 
-- Added: `sav_get_string`
-- Added: `bank_get_size`
-- Added: `bank_select`
-- Added: `bank_get_pkx`
-- Added: `sav_check_value`
-- Fixed: `party_inject_pkx` now updates the dex in LGPE
-- Changed: `gui_warn` and `gui_choice` now take only 1 string argument instead of 2
-- Changed: `cfg_default_day`, `cfg_default_month`, and `cfg_default_year` now return current date instead of 0 if config is set to 0
-- Changed: some enum values removed from `sav_get_max`
-- Changed: the first parameter passed in argv is now a proper pointer to save data instead of a string containing the integer value of said pointer
-- Removed: `string_to_gen_4`
-- Removed: `g4_strlen`
+- [`8f40c69`](https://github.com/FlagBrew/PKSM/commit/8f40c697f00f443fdcb9535bdfccf658add3dcbf) Added: `sav_get_string`
+- [`8f40c69`](https://github.com/FlagBrew/PKSM/commit/8f40c697f00f443fdcb9535bdfccf658add3dcbf) Removed: `string_to_gen_4`
+- [`8f40c69`](https://github.com/FlagBrew/PKSM/commit/8f40c697f00f443fdcb9535bdfccf658add3dcbf) Removed: `g4_strlen`
+- [`9a76e1b`](https://github.com/FlagBrew/PKSM/commit/9a76e1b0c26ae71c36ab94ad4a056e538dce5276) Changed: `gui_warn` and `gui_choice` now take only 1 string argument instead of 2
+- [`45ab442`](https://github.com/FlagBrew/PKSM/commit/45ab442194a8f2accdef0fbe6820470cfe78ebd0) Changed: `cfg_default_day`, `cfg_default_month`, and `cfg_default_year` now return current date instead of 0 if config is set to 0
+- [`fe6a5c5`](https://github.com/FlagBrew/PKSM/commit/fe6a5c545fd90b836c673bf98d15f4141d91123d) Added: `bank_get_size`
+- [`fe6a5c5`](https://github.com/FlagBrew/PKSM/commit/fe6a5c545fd90b836c673bf98d15f4141d91123d) Added: `bank_select`
+- [`fe6a5c5`](https://github.com/FlagBrew/PKSM/commit/fe6a5c545fd90b836c673bf98d15f4141d91123d) Added: `bank_get_pkx`
+- [`e6b4e69`](https://github.com/FlagBrew/PKSM/commit/e6b4e692aadf23ae31241002ffff34307801b52a) Fixed: `party_inject_pkx` now updates the dex in LGPE
+- [`70feeef`](https://github.com/FlagBrew/PKSM/commit/70feeef0fbc78c4c46bde77dd5023526f63fbf44) Added: `sav_check_value`
+- [`70feeef`](https://github.com/FlagBrew/PKSM/commit/70feeef0fbc78c4c46bde77dd5023526f63fbf44) Changed: some enum values removed from `sav_get_max`
+- [`2e4020e`](https://github.com/FlagBrew/PKSM/commit/2e4020e2cfce7ed6834b113d4b3841cc0ed6b1d8) Added: function pointers should now work
+- [`285237c`](https://github.com/FlagBrew/PKSM/commit/285237cd182c9a3a2ab87d862fab69bf00c89c66) Changed: `argv[0]` is now a proper pointer to save data instead of a string containing the integer value of said pointer
 
 
 ### v7.0.0
