@@ -3,6 +3,7 @@ This page lists scripting API changes categorized by their associated PKSM relea
 ### Nightly
 These changes have been made to PKSM (as of the latest commits) but have not yet appeared in a public release
 
+- [`40f416c`](https://github.com/FlagBrew/PKSM/commit/40f416cb62950e169a721f0dbc8fcba648d4410a) Changed: `pkx_encrypt` and `pkx_decrypt` now have an isParty argument
 - [`8f40c69`](https://github.com/FlagBrew/PKSM/commit/8f40c697f00f443fdcb9535bdfccf658add3dcbf) Added: `sav_get_string`
 - [`8f40c69`](https://github.com/FlagBrew/PKSM/commit/8f40c697f00f443fdcb9535bdfccf658add3dcbf) Removed: `string_to_gen_4`
 - [`8f40c69`](https://github.com/FlagBrew/PKSM/commit/8f40c697f00f443fdcb9535bdfccf658add3dcbf) Removed: `g4_strlen`
