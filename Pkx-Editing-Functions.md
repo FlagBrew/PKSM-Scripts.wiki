@@ -154,9 +154,15 @@ A boolean utility function to see if Pokémon data (such as that received from `
 
 ## PKX Encryption
 ```c
+// in PKSM v7.0.1 and below
 void pkx_decrypt(char* data, enum Generation type);
 void pkx_encrypt(char* data, enum Generation type);
+
+// After PKSM v7.0.1
+void pkx_decrypt(char* data, enum Generation type, int isParty);
+void pkx_encrypt(char* data, enum Generation type, int isParty);
 ```
 For encrypting or decrypting PKX data, usually when working with `.pk*` or `.ek*` files
 - `char* data`: pointer to an existing variable with Pokémon data to encrypt/decrypt
 - `enum Generation type`: which generation the data comes from, so that it can be properly decrypted/encrypted
+- `int isParty`: Whether the passed data is party-sized or box-sized. 0 for box-sized, 1 for party-sized
