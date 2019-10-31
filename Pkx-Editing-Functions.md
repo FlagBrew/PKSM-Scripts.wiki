@@ -1,14 +1,20 @@
 ## Getting and Injecting PKXs
 ```c
 void party_get_pkx(char* data, int slot);
+```
+Read Pkm data from party into a variable
+- `char* data`: pointer to an existing variable to write the decrypted Pokémon data to
+- `int slot`: 0-indexed slot within the party to read the Pokémon from
+
+
+```c
 void sav_get_pkx(char* data, int box, int slot);
 ```
 Read Pkm data into a variable
 - `char* data`: pointer to an existing variable to write the Pokémon data to
-- `int slot`: 0-indexed slot within the party or box to read the Pokémon from
+- `int slot`: 0-indexed slot within the box to read the Pokémon from
 - `int box`: 0-indexed box number the Pokémon should be read from
-
-> `sav_get_pkx` requires [`sav_box_decrypt`](Save-Functions#box-data-encryption) to have already been used
+- **NOTE**: requires [`sav_box_decrypt`](Save-Functions#box-data-encryption) to have already been used
 
 
 ```c
@@ -29,7 +35,7 @@ void sav_inject_pkx(char* data, enum Generation type, int box, int slot, int doT
 void bank_inject_pkx(char* data, enum Generation type, int box, int slot);
 ```
 Storing pkm data from a variable into the party, PC boxes, or PKSM bank
-- `char* data`: pointer to an existing variable to write the Pokémon data from
+- `char* data`: pointer to an existing variable holding decrypted Pokémon data to be injected
 - `enum Generation type`: which generation the data comes from, so that it can be properly written
 - `int slot`: 0-indexed slot within the party or box to inject to
 - `int box`: 0-indexed box number the Pokémon should be injected into
@@ -53,14 +59,16 @@ pkx_set_value(pkm, GEN_SEVEN, SHINY, 1);        // make it shiny
 pkx_set_value(pkm, GEN_SEVEN, OT_NAME, "PKSM"); // make name of its OT PKSM
 pkx_set_value(pkm, GEN_SEVEN, MOVE, 0, 100);    // make its first move Teleport
 ```
-This is a variadic function. It can take arguments with differing types based on the PKX_Field passed in. See below for what fields can be set. The requested arguments are normally single integers, with a few exceptions:
-
-- `OT_NAME`: Requests a single UTF-8 encoded, null terminated string
-- `NICKNAME`: Requests a single UTF-8 encoded, null terminated string
-- `MOVE`: Requests two integers. The first is the index of the move you wish to change (0-3), the second is the value that you wish to set it to.
-- `PP`: Requests two integers. The first is the index of the move you want to change (0-3), the second is the value that you wish to set it to.
-- `PP_UPS`: Requests two integers. The first is the index of the move you want to change (0-3), the second is the value that you wish to set it to.
-- `POKERUS`: Requests two integers. The first is the Pokérus strain, the second is the amount of days left before Pokérus is no longer spreadable
+A variadic function that takes arguments with differing types based on the PKX_Field passed in.
+- `char* data`: decrypted Pokémon data to set a new value on
+- `enum Generation gen`: generation of `data`
+- `enum PKX_Field field`: See below for what fields can be set. The requested arguments are normally single integers, with a few exceptions:
+    - `OT_NAME`: Requests a single UTF-8 encoded, null terminated string
+    - `NICKNAME`: Requests a single UTF-8 encoded, null terminated string
+    - `MOVE`: Requests two integers. The first is the index of the move you wish to change (0-3), the second is the value that you wish to set it to.
+    - `PP`: Requests two integers. The first is the index of the move you want to change (0-3), the second is the value that you wish to set it to.
+    - `PP_UPS`: Requests two integers. The first is the index of the move you want to change (0-3), the second is the value that you wish to set it to.
+    - `POKERUS`: Requests two integers. The first is the Pokérus strain, the second is the amount of days left before Pokérus is no longer spreadable
 
 
 ```c
@@ -76,15 +84,16 @@ char pkrs = (char)pkx_get_value(pkm, GEN_SEVEN, POKERUS); // get Pokérus value
 char pkrsDaysLeft = pkrs & 0xF;                           // split pkrs into days remaining
 char pkrsStrain = pkrs >> 4;                              // and strain
 ```
-Another variadic function. This will get values out of a PKX_Field, returning the results as an unsigned integer, which, if not what you want already, can be casted to the correct type. See below for what fields can be retrieved.
-
-Most fields do not request an argument. Notable caveats and arguments are:
-- `OT_NAME`: Returns a UTF-8 encoded, null terminated string. This must be manually freed.
-- `NICKNAME`: Returns a UTF-8 encoded, null terminated string. This must be manually freed.
-- `POKERUS`: Returns both the strain and the amount of days left as a single byte. The high nybble is the strain, the low nybble is the amount of days left
-- `MOVE`: Requests a single integer argument and returns the corresponding move ID. Zero means no move is present in that move slot.
-- `PP`: Requests a single integer argument and returns the corresponding move's PP.
-- `PP_UPS`: Requests a single integer argument and returns the corresponding move's amount of PP Ups used.
+Another variadic function. This will get values out of a PKX_Field, returning the results as an unsigned integer, which, if not what you want already, can be casted to the correct type.
+- `char* data`: decrypted Pokémon data to read from
+- `enum Generation gen`: generation of `data`
+- `enum PKX_Field field`: See below for what fields can be retrieved. Most fields do not request an argument. Notable caveats and arguments are:
+    - `OT_NAME`: Returns a UTF-8 encoded, null terminated string. This must be manually freed.
+    - `NICKNAME`: Returns a UTF-8 encoded, null terminated string. This must be manually freed.
+    - `POKERUS`: Returns both the strain and the amount of days left as a single byte. The high nybble is the strain, the low nybble is the amount of days left
+    - `MOVE`: Requests a single integer argument and returns the corresponding move ID. Zero means no move is present in that move slot.
+    - `PP`: Requests a single integer argument and returns the corresponding move's PP.
+    - `PP_UPS`: Requests a single integer argument and returns the corresponding move's amount of PP Ups used.
 
 
 ```c
@@ -149,7 +158,10 @@ Gets the box or party size of a single Pokémon structure for the given format. 
 ```c
 int pkx_is_valid(char* data, enum Generation gen)
 ```
-A boolean utility function to see if Pokémon data (such as that received from `sav_get_pkx`) actually contains a Pokémon. If it does, as is indicated by the species value being nonzero, it returns 1, otherwise returning zero.
+A boolean utility function to see if decrypted Pokémon data (such as that received from `party_get_pkx`) actually contains a Pokémon.
+- `char* data`: decrypted Pokémon data to check
+- `enum Generation gen`: generation of `data`
+- returns `1` if has a non-zero species value, otherwise `0`
 
 
 ## PKX Encryption
@@ -165,4 +177,5 @@ void pkx_encrypt(char* data, enum Generation type, int isParty);
 For encrypting or decrypting PKX data, usually when working with `.pk*` or `.ek*` files
 - `char* data`: pointer to an existing variable with Pokémon data to encrypt/decrypt
 - `enum Generation type`: which generation the data comes from, so that it can be properly decrypted/encrypted
-- `int isParty`: Whether the passed data is party-sized or box-sized. 0 for box-sized, 1 for party-sized
+- `int isParty`: Whether the passed data is box-sized (`0`) or party-sized (`1`).
+- both perform their work in place
