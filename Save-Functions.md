@@ -31,6 +31,22 @@ Used to get values out of the currently loaded save. Most fields will not requir
 - `SAV_ITEM`: Requires an `enum Pouch` (see [General Enums and Structs: Pouch](PicoC-Basics#pouch)) and a slot number. Returns the item ID of the specified slot
 
 
+## Wonder Cards
+```c
+int sav_wcx_free_slot();
+```
+Gets the first empty Wonder Card slot, or, if all are filled, the maximum index.
+```c
+void sav_inject_wcx(char* data, enum Generation type, int slot, int alternateFormat);
+```
+Injects a wonder card. `slot` refers to which Wonder Card slot it should be injected to, though GEN_LGPE does not store Wonder Cards, and, as such, this argument does not affect it. `data` should be a pointer to the Wonder Card data in the correct format for the generation. If the Wonder Card data passed in is not in the correct format, issues will occur. `alternateFormat` is a boolean that refers to the format of the data passed in. Meanings for specific generations are listed below:
+- `GEN_FOUR`: if true, `data` is interpreted as a WC4 (meaning that the internal Pokémon data is decrypted). Otherwise, `data` will be interpreted as a PGT.
+- `GEN_FIVE`: ignored
+- `GEN_SIX`: if true, `data` is interpreted as a WC6FULL. Otherwise, `data` will be interpreted as a WC6
+- `GEN_SEVEN`: if true, `data` is interpreted as a WC7FULL. Otherwise, `data` will be interpreted as a WC7
+- `GEN_LGPE`: if true, `data` is interpreted as a WB7FULL. Otherwise, `data` will be interpreted as a WB7
+
+
 ## Strings
 ```c
 char* sav_get_string(unsigned int offset, unsigned int codepoints);
