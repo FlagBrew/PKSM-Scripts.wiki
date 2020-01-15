@@ -1,4 +1,5 @@
 This page lists scripting API changes categorized by their associated PKSM release
+If you are trying to develop a script and need/want access to functions listed under `Nightly`, either build PKSM yourself or join [our Discord](https://discord.gg/bGKEyfY) and ping @piepie62 (piepie62#3412) with an upload of your current version as proof that you are actually developing.
 
 ### Nightly
 These changes have been made to PKSM (as of the latest commits) but have not yet appeared in a public release
