@@ -19,6 +19,8 @@ These changes have been made to PKSM (as of the latest commits) but have not yet
 - [`285237c`](https://github.com/FlagBrew/PKSM/commit/285237cd182c9a3a2ab87d862fab69bf00c89c66) Changed: `argv[0]` is now a proper pointer to save data instead of a string containing the integer value of said pointer
 - [`da890ce`](https://github.com/FlagBrew/PKSM/commit/da890ce2b05dd7eb72d8a520a50efed9d4d3adbe) Added: `sav_inject_wcx`
 - [`da890ce`](https://github.com/FlagBrew/PKSM/commit/da890ce2b05dd7eb72d8a520a50efed9d4d3adbe) Added: `sav_wcx_free_slot`
+- [`740140a`](https://github.com/FlagBrew/PKSM/commit/740140a0604c62285ee0abe62b7789f2b0ed982c) Added: `strcasecmp` to <string.h>
+- [`740140a`](https://github.com/FlagBrew/PKSM/commit/740140a0604c62285ee0abe62b7789f2b0ed982c) Added: `strncasecmp` to <string.h>
 
 
 ### v7.0.0
