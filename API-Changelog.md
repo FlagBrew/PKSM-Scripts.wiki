@@ -17,6 +17,8 @@ These changes have been made to PKSM (as of the latest commits) but have not yet
 - [`70feeef`](https://github.com/FlagBrew/PKSM/commit/70feeef0fbc78c4c46bde77dd5023526f63fbf44) Changed: some enum values removed from `sav_get_max`
 - [`2e4020e`](https://github.com/FlagBrew/PKSM/commit/2e4020e2cfce7ed6834b113d4b3841cc0ed6b1d8) Added: function pointers should now work
 - [`285237c`](https://github.com/FlagBrew/PKSM/commit/285237cd182c9a3a2ab87d862fab69bf00c89c66) Changed: `argv[0]` is now a proper pointer to save data instead of a string containing the integer value of said pointer
+- [`da890ce`](https://github.com/FlagBrew/PKSM/commit/da890ce2b05dd7eb72d8a520a50efed9d4d3adbe) Added: `sav_inject_wcx`
+- [`da890ce`](https://github.com/FlagBrew/PKSM/commit/da890ce2b05dd7eb72d8a520a50efed9d4d3adbe) Added: `sav_wcx_free_slot`
 
 
 ### v7.0.0
