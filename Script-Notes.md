@@ -11,7 +11,6 @@ This page lists notes on official scripts that could not be summarized to fit in
         - Gen 7 (LGPE): 153 slots (7 boxes)
     - **Colosseum**: 2 boxes
     - **XD**: 3 boxes
-    - **PKX injector**: 1 slot for every `.pk*` or `.pb7` file in `/3ds/PKSM/inject`
     - **generate-random-pkmn**: 1 slot for each Pokémon you tell the script to generate for you
     - everything else: 1 box
 - Not all Pokémon in the mass injection scripts may be legal
