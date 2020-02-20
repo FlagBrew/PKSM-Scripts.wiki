@@ -11,9 +11,6 @@ Here is the simplest skeleton of a picoC PKSM script
 
 int main(int argc, char **argv)
 {
-    // PKSM 7.0.1 and before
-    unsigned char *saveData = (unsigned char *)atoi(argv[0]);
-    // After PKSM 7.0.1
     unsigned char *saveData = (unsigned char *)argv[0];
     int saveLength = atoi(argv[1]);
     unsigned char version = *argv[2];
@@ -30,8 +27,7 @@ Feel free to remove any of the variable declarations you don't need, or use diff
 ## `main` Arguments
 - `argc` is useless in scripts -- leave it in the parameters list for `main` but otherwise ignore it
 - `argv`
-    - `argv[0]` pointer to save data, as an integer, passed as text (PKSM 7.0.1 and before)
-    - `argv[0]` pointer to save data (After PKSM 7.0.1)
+    - `argv[0]` pointer to save data
     - `argv[1]` save data length (int passed as text)
     - `argv[2]` save's game version (game's index number as found in a Pokémon's *source/origin game* field)
 
