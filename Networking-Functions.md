@@ -30,5 +30,9 @@ Sends data to a compatible client on another device
 ```c
 int fetch_web_content(char** out, int* outSize, char* url);
 ```
-
+Performs an HTTP GET request
+- `char** out`: `*out` is set to a pointer to the downloaded data on success. `*out` must be manually freed. Set to NULL on error.
+- `int* outSize`: `*outSize` is set to the size of the data stored in `*out`
+- `char* url`: URL from which to download the data
+- return value: negative for cURL errors, otherwise the HTTP response code
 > Added after v8.0.3
