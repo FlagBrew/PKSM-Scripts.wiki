@@ -59,8 +59,6 @@ Used to get a UTF-8 encoded string from an arbitrary offset in the save, stoppin
 - `codepoints` is the character limit, including the null terminator.
 - Returned string must be manually freed.
 
-> **NOTE**: This was added to the API *after* the release of PKSM 7.0.1
-
 
 ```c
 void sav_set_string(char* string, unsigned int offset, unsigned int codepoints);

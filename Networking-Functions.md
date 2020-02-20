@@ -25,3 +25,10 @@ Sends data to a compatible client on another device
 - `char* buffer`: data to send
 - `int size`: size of data being sent, in bytes
 - returns `0` if successful
+
+
+```c
+int fetch_web_content(char** out, int* outSize, char* url);
+```
+
+> Added after v8.0.3

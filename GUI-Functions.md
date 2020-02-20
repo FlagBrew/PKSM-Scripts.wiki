@@ -2,10 +2,6 @@ Below you'll find all the API functions that provide a GUI for user interaction,
 
 
 ```c
-// in PKSM v7.0.1 and below
-void gui_warn(char* lineOne, char* lineTwo);
-
-// After PKSM v7.0.1
 void gui_warn(char* warning);
 ```
 `gui_warn` is for showing users a simple message
@@ -19,10 +15,6 @@ void gui_warn(char* warning);
 
 
 ```c
-// in PKSM v7.0.1 and below
-int gui_choice(char* lineOne, char* lineTwo);
-
-// After PKSM v7.0.1
 int gui_choice(char* message);
 ```
 `gui_choice` is for providing the user with a simple binary choice
@@ -104,5 +96,3 @@ int gui_boxes(int* fromStorage, int* box, int* slot, int doCrypt);
 void bank_select();
 ```
 Brings up the same bank selection screen as seen when changing banks in Storage.
-
-> `bank_select` added after v7.0.1

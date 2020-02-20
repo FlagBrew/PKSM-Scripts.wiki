@@ -1,4 +1,4 @@
-## Getting and Injecting PKXs
+## Getting PKXs
 ```c
 void party_get_pkx(char* data, int slot);
 ```
@@ -26,20 +26,36 @@ Returns data of the Pokémon in the provided box and slot of the currently activ
 - `int slot`: 0-indexed slot within the box to read the Pokémon from
 - The returned `char*` needs to be manually freed
 
-> `bank_get_pkx` was added after v7.0.1
+
+## Injecting PKXs
+```c
+void party_inject_pkx(char* data, enum Generation type, int slot);
+```
+Storing pkm data from a variable into the party
+- `char* data`: pointer to an existing variable holding decrypted Pokémon data to be injected
+- `enum Generation type`: which generation the data comes from, so that it can be properly written
+- `int slot`: 0-indexed slot within the party to inject to
 
 
 ```c
-void party_inject_pkx(char* data, enum Generation type, int slot);
 void sav_inject_pkx(char* data, enum Generation type, int box, int slot, int doTradeEdits);
-void bank_inject_pkx(char* data, enum Generation type, int box, int slot);
 ```
-Storing pkm data from a variable into the party, PC boxes, or PKSM bank
+Storing pkm data from a variable into PC boxes
 - `char* data`: pointer to an existing variable holding decrypted Pokémon data to be injected
 - `enum Generation type`: which generation the data comes from, so that it can be properly written
-- `int slot`: 0-indexed slot within the party or box to inject to
 - `int box`: 0-indexed box number the Pokémon should be injected into
+- `int slot`: 0-indexed slot within the box to inject to
 - `int doTradeEdits`: whether PKSM should apply appropriate trade logic (`1`) or not (`0`)
+
+
+```c
+void bank_inject_pkx(char* data, enum Generation type, int box, int slot);
+```
+Storing pkm data from a variable into a PKSM bank
+- `char* data`: pointer to an existing variable holding decrypted Pokémon data to be injected
+- `enum Generation type`: which generation the data comes from, so that it can be properly written
+- `int box`: 0-indexed box number the Pokémon should be injected into
+- `int slot`: 0-indexed slot within the box to inject to
 
 
 ```c
@@ -166,11 +182,6 @@ A boolean utility function to see if decrypted Pokémon data (such as that recei
 
 ## PKX Encryption
 ```c
-// in PKSM v7.0.1 and below
-void pkx_decrypt(char* data, enum Generation type);
-void pkx_encrypt(char* data, enum Generation type);
-
-// After PKSM v7.0.1
 void pkx_decrypt(char* data, enum Generation type, int isParty);
 void pkx_encrypt(char* data, enum Generation type, int isParty);
 ```

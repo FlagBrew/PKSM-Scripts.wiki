@@ -27,5 +27,4 @@ int cfg_default_year();
 ```
 Return the respective pieces of the configured default date
 - Scripts should check the result of `cfg_default_year()` to make sure it is the correct format for the intended usage (i.e. 2-digit or 4-digit) and modify it if necessary
-- On PKSM versions 7.0.1 and below, these will return `0` if the user has their default date configured to `0`. This may cause odd results if how you're using the date expects 1-indexed values.
-    - After 7.0.1, PKSM will return the current date if the config value is `0`.
+- returns current day/month/year if default in user's config is set to `0`

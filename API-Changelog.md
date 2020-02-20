@@ -5,7 +5,9 @@ If you are trying to develop a script and need/want access to functions listed u
 ### Nightly
 These changes have been made to PKSM (as of the latest commits) but have not yet appeared in a public release
 
-- Nothing here ...*yet*
+- [`1040c10`](https://github.com/FlagBrew/PKSM/commit/1040c10e68a7f46be7c26545eb53018ff5f98bfb) Added: base64_decode
+- [`1040c10`](https://github.com/FlagBrew/PKSM/commit/1040c10e68a7f46be7c26545eb53018ff5f98bfb) Added: base64_encode
+- [`1040c10`](https://github.com/FlagBrew/PKSM/commit/1040c10e68a7f46be7c26545eb53018ff5f98bfb) Added: fetch_web_content
 
 
 ### v8.0.0

@@ -18,6 +18,7 @@ The return values of `sav_gbo` and `sav_sbo` point you the proper portion of the
 A value of `0` is returned if used on a Gen 5+ save, meaning they'll have no adverse effect on setting offsets on other games.
 
 
+## Save Limitations
 ```c
 int sav_get_max(enum SAV_MaxField field, ...);
 
@@ -66,13 +67,9 @@ Used to test whether certain values are valid for the loaded save.
     - `SAV_VALUE_BALL`: use the ball's line number in [this list (Eng)](https://github.com/FlagBrew/PKSM/blob/master/assets/romfs/i18n/en/balls.txt)
 - `0` should *not* be used for `value`. While it is valid for some `field`s, in those cases it corresponds to "none" which is pointless to check for being valid.
 
-> Added after v7.0.1
-
 
 ## Bank Info
 ```c
 int bank_get_size();
 ```
 Returns the number of 30-slot boxes in the currently active bank.
-
-> Added after v7.0.1
