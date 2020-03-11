@@ -52,3 +52,6 @@ Some discussion on this topic:
 
 * http://www.cprogramming.com/tutorial/goto.html
 * http://kerneltrap.org/node/553/2131
+
+### varargs
+Passing arrays as pointers to variadic argument functions seems to be interestingly broken. The cause of this is currently unknown, but as a workaround, `&array[0]` may be passed instead
