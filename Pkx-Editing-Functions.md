@@ -80,6 +80,8 @@ A variadic function that takes arguments with differing types based on the PKX_F
 - `enum Generation gen`: generation of `data`
 - `enum PKX_Field field`: See below for what fields can be set. The requested arguments are normally single integers, with a few exceptions:
     - `OT_NAME`: Requests a single UTF-8 encoded, null terminated string
+    - `TID`: requests a single `int` but only uses the lower 16 bits for the TID. This means that the range of settable TIDs is 0 to 65535. Trying to set a Generation 7+ TID greater than 65535 may result in a different displayed TID
+    - `SID`: requests a single `int` but uses the lower 16 bits for the SID, meaning the range is 0 to 65535. Setting a Generation 7+ format SID may result in also changing the displayed TID
     - `NICKNAME`: Requests a single UTF-8 encoded, null terminated string
     - `MOVE`: Requests two integers. The first is the index of the move you wish to change (0-3), the second is the value that you wish to set it to.
     - `PP`: Requests two integers. The first is the index of the move you want to change (0-3), the second is the value that you wish to set it to.
@@ -105,6 +107,8 @@ Another variadic function. This will get values out of a PKX_Field, returning th
 - `enum Generation gen`: generation of `data`
 - `enum PKX_Field field`: See below for what fields can be retrieved. Most fields do not request an argument. Notable caveats and arguments are:
     - `OT_NAME`: Returns a UTF-8 encoded, null terminated string. This must be manually freed.
+    - `TID`: returns an `int` containing the 16-bit TID. This may result in a different value than the displayed value when working with Generation 7+ TIDs
+    - `SID`: returns an `int` containing the 16-bit SID. This may result in a different value than the displayed value when working with Generation 7+ SIDs
     - `NICKNAME`: Returns a UTF-8 encoded, null terminated string. This must be manually freed.
     - `POKERUS`: Returns both the strain and the amount of days left as a single byte. The high nybble is the strain, the low nybble is the amount of days left
     - `MOVE`: Requests a single integer argument and returns the corresponding move ID. Zero means no move is present in that move slot.

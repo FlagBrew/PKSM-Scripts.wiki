@@ -1,23 +1,21 @@
 All these functions return the values exactly as they appear in PKSM's `config.json`
 
 ```c
-char* cfg_default_ot();
+char* cfg_default_ot(enum Generation gen);
 ```
 
+- `enum Generation gen`: generation of the default template to pull the OT name from
 - Returns the OT name as a UTF-8 encoded string
-- Due to the different generations storing strings in different formats, a few utility functions have been provided for working with strings
-    - `pkx_set_value` can be used for writing to a Pokémon's data. See [PKX Editing Functions](PKX-Editing-Functions) for more info.
-    - `sav_set_string` is for writing to an arbitrary location in the save. See [Save Access Functions](Save-Access-Functions) for more info.
-    - `utf8_to_utf16` and `utf16_to_utf8` (see [Text Functions](Text-Functions)) are for converting between the UTF-8 format (the format expected by scripting API functions) and the UTF-16 format (the format used to store strings in most supported Pokémon games)
-- Older generations have smaller OT name limits so depending on the contents of the default OT field and the generation(s) you're editing your script may have to trim the string to fit
 - The returned string must be manually freed
+- Older generations have smaller OT name limits so depending on the contents of the default OT field and the generation(s) you're editing your script may have to trim the string to fit
 
 
 ```c
-unsigned short cfg_default_tid();
-unsigned short cfg_default_sid();
+unsigned short cfg_default_tid(enum Generation gen);
+unsigned short cfg_default_sid(enum Generation gen);
 ```
 Return 5-digit IDs in the range of 0 to 65,535
+- `enum Generation gen`: generation of the default template to pull the TID and SID from
 
 
 ```c

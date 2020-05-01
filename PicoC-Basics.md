@@ -66,7 +66,8 @@ enum Generation {
     GEN_FIVE,
     GEN_SIX,
     GEN_SEVEN,
-    GEN_LGPE
+    GEN_LGPE,
+    GEN_THREE
 };
 
 // example usage

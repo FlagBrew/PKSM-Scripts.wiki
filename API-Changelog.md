@@ -5,9 +5,14 @@ If you are trying to develop a script and need/want access to functions listed u
 ### Nightly
 These changes have been made to PKSM (as of the latest commits) but have not yet appeared in a public release
 
+- [`76e1bed`](https://github.com/FlagBrew/PKSM/commit/76e1bed97d20eb6394fb0950e06550d75afe0851) Added: `enum Generation GEN_THREE`
 - [`1040c10`](https://github.com/FlagBrew/PKSM/commit/1040c10e68a7f46be7c26545eb53018ff5f98bfb) Added: `base64_decode`
 - [`1040c10`](https://github.com/FlagBrew/PKSM/commit/1040c10e68a7f46be7c26545eb53018ff5f98bfb) Added: `base64_encode`
 - [`1040c10`](https://github.com/FlagBrew/PKSM/commit/1040c10e68a7f46be7c26545eb53018ff5f98bfb) Added: `fetch_web_content`
+- [`84364b2`](https://github.com/FlagBrew/PKSM/commit/84364b27fc776a3f94461adb6397758af8e85354) Fixed: `gui_keyboard` now recognizes `maxChars` as string length *including* NULL terminator
+- [`e11ca22`](https://github.com/FlagBrew/PKSM/commit/e11ca2262b07cd712f7a13a83fba442588dfa2ea) Added: `gui_splash`
+- [`1e56c3b`](https://github.com/FlagBrew/PKSM/commit/1e56c3b8447614136b8dab82b167bb8d688627d0) Changed: update default fetching for new "Default templates"
+    - `cfg_default_ot`, `cfg_default_tid`, and `cfg_default_sid` all now have a `enum Generation gen` parameter
 
 
 ### v8.0.0
