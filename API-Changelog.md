@@ -13,6 +13,7 @@ These changes have been made to PKSM (as of the latest commits) but have not yet
 - [`e11ca22`](https://github.com/FlagBrew/PKSM/commit/e11ca2262b07cd712f7a13a83fba442588dfa2ea) Added: `gui_splash`
 - [`1e56c3b`](https://github.com/FlagBrew/PKSM/commit/1e56c3b8447614136b8dab82b167bb8d688627d0) Changed: update default fetching for new "Default templates"
     - `cfg_default_ot`, `cfg_default_tid`, and `cfg_default_sid` all now have a `enum Generation gen` parameter
+- [`7eb1081`](https://github.com/FlagBrew/PKSM/commit/7eb1081ffc58cb23bb9a6935390d267b51c7cd8a) Added: `i18n_form`
 
 
 ### v8.0.0
