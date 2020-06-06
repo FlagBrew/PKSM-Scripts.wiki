@@ -14,3 +14,4 @@
 - [Text Functions](Text-Functions)
 - [Input/Output Functions](Input-Output-Functions)
 - [Networking Functions](Networking-Functions)
+- [JSON Functions](JSON-Functions)
