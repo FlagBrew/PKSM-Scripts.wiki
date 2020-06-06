@@ -14,6 +14,31 @@ These changes have been made to PKSM (as of the latest commits) but have not yet
 - [`1e56c3b`](https://github.com/FlagBrew/PKSM/commit/1e56c3b8447614136b8dab82b167bb8d688627d0) Changed: update default fetching for new "Default templates"
     - `cfg_default_ot`, `cfg_default_tid`, and `cfg_default_sid` all now have a `enum Generation gen` parameter
 - [`7eb1081`](https://github.com/FlagBrew/PKSM/commit/7eb1081ffc58cb23bb9a6935390d267b51c7cd8a) Added: `i18n_form`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `sav_get_data`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `sav_set_data`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `sav_get_byte`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `sav_set_byte`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `sav_get_short`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `sav_set_short`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `sav_get_int`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `sav_set_int`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `json_new`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `json_parse`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `json_delete`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `json_is_valid`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `json_is_int`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `json_is_bool`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `json_is_string`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `json_is_array`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `json_is_object`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `json_get_int`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `json_get_bool`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `json_get_string`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `json_array_size`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `json_array_element`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `json_object_contains`
+- [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) Added: `json_object_element`
+- [`02b5462`](https://github.com/FlagBrew/PKSM/commit/02b5462a12181def877c27dba37d412bd4833bb4) Changed: The only parameter passed in via argv is now a pointer to the version number. Use the additions from [`25e55bd`](https://github.com/FlagBrew/PKSM/commit/25e55bd9c8bd3e0033c7946cc73c0e6f13ffa0df) to change and access data.
 
 
 ### v8.0.0
