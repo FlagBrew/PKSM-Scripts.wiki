@@ -53,7 +53,7 @@ Injects a wonder card.
 
 ## Strings
 ```c
-char* sav_get_string(unsigned int offset, unsigned int codepoints);
+char* sav_get_string(int off1, int off2, unsigned int codepoints);
 ```
 Used to get a UTF-8 encoded string from an arbitrary offset in the save, stopping at the null terminator.
 - `codepoints` is the character limit, including the null terminator.
@@ -61,9 +61,9 @@ Used to get a UTF-8 encoded string from an arbitrary offset in the save, stoppin
 
 
 ```c
-void sav_set_string(char* string, unsigned int offset, unsigned int codepoints);
+void sav_set_string(char* string, int off1, int off2, unsigned int codepoints);
 ```
-Used to write a UTF-8 string to an arbitrary offset in the save, and overwrites unnecessary bytes with 0. `codepoints` is the character limit, including the null terminator.
+Used to write a UTF-8 string to an arbitrary offset in the save, and overwrites unnecessary bytes with 0. `codepoints` is the character limit, including the null terminator. See 
 
 
 ## Box Data Encryption
