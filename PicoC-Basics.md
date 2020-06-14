@@ -11,9 +11,7 @@ Here is the simplest skeleton of a picoC PKSM script
 
 int main(int argc, char **argv)
 {
-    unsigned char *saveData = (unsigned char *)argv[0];
-    int saveLength = atoi(argv[1]);
-    unsigned char version = *argv[2];
+    unsigned char version = *argv[0];
 
     // do work here...
 
@@ -27,12 +25,15 @@ Feel free to remove any of the variable declarations you don't need, or use diff
 ## `main` Arguments
 - `argc` is useless in scripts -- leave it in the parameters list for `main` but otherwise ignore it
 - `argv`
-    - `argv[0]` pointer to save data
-    - `argv[1]` save data length (int passed as text)
-    - `argv[2]` save's game version (game's index number as found in a Pokémon's *source/origin game* field)
+    - `*argv[0]` save's game version (game's index number as found in a Pokémon's *source/origin game* field)
 
-| Game               | Version | `argv[2]` |
+| Game               | Version | `*argv[0]` |
 | ------------------ | :-----: | :-------: |
+| Sapphire           |    1    |     1     |
+| Ruby               |    2    |    1\*    |
+| Emerald            |    3    |     3     |
+| Fire Red           |    4    |     4     |
+| Leaf Green         |    5    |    4\*    |
 | Diamond            |   10    |    10     |
 | Pearl              |   11    |   10\*    |
 | Platinum           |   12    |    12     |
@@ -52,8 +53,10 @@ Feel free to remove any of the variable declarations you don't need, or use diff
 | Ultra Moon         |   33    |    33     |
 | Let's Go, Pikachu! |   42    |    42     |
 | Let's Go, Eevee!   |   43    |    43     |
+| Sword              |   44    |    44     |
+| Shield             |   45    |    45     |
 
-\* - By content alone, Gen 4 saves from the same pair cannot be told apart from each other. This means that Pearl saves will have an `argv[2]` equal to `10` (same as Diamond) and SoulSilver will have an `argv[2]` equal to `7` (same as HeartGold).
+\* - By content alone, Gen 4 saves from the same pair cannot be told apart from each other. This means that Pearl saves will have an `*argv[0]` equal to `10` (same as Diamond) and SoulSilver will have an `argv[2]` equal to `7` (same as HeartGold). The same applies for Fire Red and Leaf Green, and Ruby and Sapphire.
 
 
 ## General Enums and Structs
@@ -67,6 +70,7 @@ enum Generation {
     GEN_SIX,
     GEN_SEVEN,
     GEN_LGPE,
+    GEN_EIGHT,
     GEN_THREE
 };
 
@@ -98,23 +102,22 @@ Using API functions that work with the player's bag requires using one of these 
 - Avoid allocating arrays based a size stored in a variable (for instance `char buffer[size];`). Use something along the lines of `char* buffer = malloc(size);` instead and free the pointer after use.
 
 ### Accessing Save Values
-> This is more of a basic C concept, but I think it's important enough to demonstrate explicitly.
 
 ```c
 // 1 byte value
-char val = saveData[offset];
-saveData[offset] = val;
+char val = sav_get_byte(offset, 0);
+sav_set_byte(val, offset, 0);
 
 // 2 byte values
-short val = *(short *)(saveData + offset);
-*(short *)(saveData + offset) = val;
+short val = sav_get_short(offset, 0);
+sav_set_short(val, offset, 0);
 
 // 4 byte values
-int val = *(int *)(saveData + offset);
-*(int *)(saveData + offset) = val;
+int val = sav_get_int(offset, 0);
+sav_set_int(val, offset, 0);
 ```
 
-All data types in these examples are signed, but unsigned works just as well (and might be needed instead depending on the data you're working with)
+The utility functions above returned signed integers, but these are automatically converted to unsigned integers on assignment if you add the `unsigned` keyword to their type declarations.
 
 
 ## C References
