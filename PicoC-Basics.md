@@ -117,7 +117,7 @@ int val = sav_get_int(offset, 0);
 sav_set_int(val, offset, 0);
 ```
 
-The utility functions above returned signed integers, but these are automatically converted to unsigned integers on assignment if you add the `unsigned` keyword to their type declarations.
+The utility functions above returned signed integers, but these are automatically converted to unsigned integers on assignment if you add the `unsigned` keyword to their type declarations. See [Save Access Functions](Save-Functions) for how to specify offsets in different games.
 
 
 ## C References
