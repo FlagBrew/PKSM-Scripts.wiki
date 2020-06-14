@@ -51,20 +51,25 @@ Injects a wonder card.
     - `GEN_LGPE`: if true, `data` is interpreted as a WB7FULL. Otherwise, `data` will be interpreted as a WB7
 
 
-## Strings
+## Values
 ```c
+void sav_get_data(char* dataOut, unsigned int size, int off1, int off2);
+void sav_set_data(char* data, unsigned int size, int off1, int off2);
+char sav_get_byte(int off1, int off2);
+void sav_set_byte(char data, int off1, int off2);
+short sav_get_short(int off1, int off2);
+void sav_set_short(short data, int off1, int off2);
+int sav_get_int(int off1, int off2);
+void sav_set_int(int data, int off1, int off2);
 char* sav_get_string(int off1, int off2, unsigned int codepoints);
-```
-Used to get a UTF-8 encoded string from an arbitrary offset in the save, stopping at the null terminator.
-- `codepoints` is the character limit, including the null terminator.
-- Returned string must be manually freed.
-
-
-```c
 void sav_set_string(char* string, int off1, int off2, unsigned int codepoints);
 ```
-Used to write a UTF-8 string to an arbitrary offset in the save, and overwrites unnecessary bytes with 0. `codepoints` is the character limit, including the null terminator. See 
-
+These functions are used to read data from and write data to the save. All functions with `get` will retrieve data, and all with `set` will write it. `off1` and `off2` work as follows:
+- In Generations 4-7 and LGPE, `off1` and `off2` are added together to get the final offset.
+- In Generation 3 and 8, `off1` indicates the block used.
+  - In Generation 3, values -1-13 are allowed for `off1`: 0-13 indicate the block index to use, and -1 indicates that the offset is absolute.
+  - In Generation 8, any value that is a block key is allowed for `off1`. There is no indication that an offset is absolute, as there are no absolute offsets in G8 saves.
+- In Generations 3 and 8, `off2` is the offset from the start of the block indicated by `off1`.
 
 ## Box Data Encryption
 ```c
