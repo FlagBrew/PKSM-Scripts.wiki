@@ -4,7 +4,10 @@ If you are trying to develop a script and need/want access to functions listed u
 
 ### Nightly
 These changes have been made to PKSM (as of the latest commits) but have not yet appeared in a public release
+- [`9a52b33`](https://github.com/FlagBrew/PKSM/commit/9a52b3381b02af15ff60f8ca7c6c77f93b816f18) Added: `sav_set_bit`
+- [`9a52b33`](https://github.com/FlagBrew/PKSM/commit/9a52b3381b02af15ff60f8ca7c6c77f93b816f18) Added: `sav_get_bit`
 
+### 9.0.0
 - [`76e1bed`](https://github.com/FlagBrew/PKSM/commit/76e1bed97d20eb6394fb0950e06550d75afe0851) Added: `enum Generation GEN_THREE`
 - [`1040c10`](https://github.com/FlagBrew/PKSM/commit/1040c10e68a7f46be7c26545eb53018ff5f98bfb) Added: `base64_decode`
 - [`1040c10`](https://github.com/FlagBrew/PKSM/commit/1040c10e68a7f46be7c26545eb53018ff5f98bfb) Added: `base64_encode`
