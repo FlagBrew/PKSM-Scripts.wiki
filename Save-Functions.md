@@ -75,9 +75,32 @@ These functions are used to read data from and write data to the save. All funct
 - `sav_get_bit` will return 0 for unset and 1 for set, and `sav_set_bit`'s bitVal argument should be 0 for unset and 1 for set.
 - `bitNum` is zero-indexed from the least-significant bit. An example:
 
-Byte value: 0x7B
-| bitNum         | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-| Value returned | 0 | 1 | 1 | 1 | 1 | 0 | 1 | 1 |
+Byte value: 0x7B<table>
+<tbody>
+  <tr>
+    <td>Bit<br></td>
+    <td>7</td>
+    <td>6</td>
+    <td>5</td>
+    <td>4</td>
+    <td>3</td>
+    <td>2</td>
+    <td>1</td>
+    <td>0</td>
+  </tr>
+  <tr>
+    <td>Value</td>
+    <td>0<br></td>
+    <td>1</td>
+    <td>1</td>
+    <td>1</td>
+    <td>1</td>
+    <td>0</td>
+    <td>1</td>
+    <td>1</td>
+  </tr>
+</tbody>
+</table>
 
 ## Box Data Encryption
 ```c
