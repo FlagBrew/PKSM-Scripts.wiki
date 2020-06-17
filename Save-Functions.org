@@ -76,7 +76,7 @@ These functions are used to read data from and write data to the save. All funct
 - `bitNum` is zero-indexed from the least-significant bit. An example:
 
 Byte value: 0x7B
-| `bitNum`       | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| bitNum         | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 | Value returned | 0 | 1 | 1 | 1 | 1 | 0 | 1 | 1 |
 
 ## Box Data Encryption
