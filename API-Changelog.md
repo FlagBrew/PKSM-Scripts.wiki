@@ -6,6 +6,7 @@ If you are trying to develop a script and need/want access to functions listed u
 These changes have been made to PKSM (as of the latest commits) but have not yet appeared in a public release
 - [`63476f9`](https://github.com/FlagBrew/PKSM/commit/63476f93f600ed90d4e139dbe1448b1235489160) Fixed: allow species of 0 to be used with `inject_pkx` functions (for emptying a slot of its contents)
 - [`db0ce89`](https://github.com/FlagBrew/PKSM/commit/db0ce89eda92c60b168c12b9ee40dbc8476f3319) Renamed: utf8_to_utf16 to utf8_to_ucs2 and utf16_to_utf8 to ucs2_to_utf8 for accuracy. UTF-16 is not used by the Pokémon games, UCS-2 is.
+- [`11d1896`](https://github.com/FlagBrew/PKSM/commit/11d1896240515cfde51b0df5a5820a750266f91f) Added: bz2_compress, bz2_decompress, and max_pp.
 
 ### 9.1.0
 - Added: `sav_set_bit`
