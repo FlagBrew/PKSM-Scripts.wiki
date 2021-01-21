@@ -15,7 +15,7 @@ These are only needed for Gen 4 (DP, PT, HGSS).
 
 The return values of `sav_gbo` and `sav_sbo` point you the proper portion of the file containing the current version of the general and storage blocks respectively.
 
-A value of `0` is returned if used on a Gen 5+ save, meaning they'll have no adverse effect on setting offsets on other games.
+A value of `0` is returned if used on a Gen 3 or a Gen 5+ save, meaning they'll have no adverse effect on setting offsets on other games.
 
 
 ## Save Limitations

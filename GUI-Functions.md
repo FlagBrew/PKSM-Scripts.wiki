@@ -6,8 +6,7 @@ void gui_warn(char* warning);
 ```
 `gui_warn` is for showing users a simple message
 - only allows the user to exit with `A`.
-- In PKSM v7.0.1 and below, use of newlines (`\n`) is not advised in the arguments of this function.
-- After PKSM v7.0.1, newlines (`\n`) are allowed but testing of looks should be done if using more than one.
+- newlines (`\n`) are allowed but testing of looks should be done if using more than one.
 
 > "Warn" is somewhat of a misnomer -- it was originally made to warn users that something wrong or unexpected happened, but can be used to show any simple information to the user
 
@@ -19,10 +18,16 @@ int gui_choice(char* message);
 ```
 `gui_choice` is for providing the user with a simple binary choice
 - returns `1` if the user exits with `A` or it returns `0` if the user exits with `B`
-- In PKSM v7.0.1and below, use of newlines (`\n`) is not advised in the arguments of this function.
-- After PKSM v7.0.1, newlines (`\n`) are allowed but testing of looks should be done if using more than one.
+- newlines (`\n`) are allowed but testing of looks should be done if using more than one.
 
 ![gui_choice](https://i.imgur.com/vPrM81g.png)
+
+
+```c
+int gui_splash(char* message);
+```
+`gui_splash` is like `gui_warn` and `gui_choice` but doesn't wait for user input before allowing the screen to change. It's really only useful for providing feedback to the user that the previous screen accepted whatever input was given and the script is doing some long-running work.
+- newlines (`\n`) are allowed but testing of looks should be done if using more than one.
 
 
 ```c

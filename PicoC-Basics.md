@@ -28,35 +28,35 @@ Feel free to remove any of the variable declarations you don't need, or use diff
     - `*argv[0]` save's game version (game's index number as found in a Pokémon's *source/origin game* field)
 
 | Game               | Version | `*argv[0]` |
-| ------------------ | :-----: | :-------: |
-| Sapphire           |    1    |     1     |
-| Ruby               |    2    |    1\*    |
-| Emerald            |    3    |     3     |
-| Fire Red           |    4    |     4     |
-| Leaf Green         |    5    |    4\*    |
-| Diamond            |   10    |    10     |
-| Pearl              |   11    |   10\*    |
-| Platinum           |   12    |    12     |
-| HeartGold          |    7    |     7     |
-| SoulSilver         |    8    |    7\*    |
-| White              |   20    |    20     |
-| Black              |   21    |    21     |
-| White 2            |   22    |    22     |
-| Black 2            |   23    |    23     |
-| X                  |   24    |    24     |
-| Y                  |   25    |    25     |
-| Alpha Sapphire     |   26    |    26     |
-| Omega Ruby         |   27    |    27     |
-| Sun                |   30    |    30     |
-| Moon               |   31    |    31     |
-| Ultra Sun          |   32    |    32     |
-| Ultra Moon         |   33    |    33     |
-| Let's Go, Pikachu! |   42    |    42     |
-| Let's Go, Eevee!   |   43    |    43     |
-| Sword              |   44    |    44     |
-| Shield             |   45    |    45     |
+| ------------------ | :-----: | :--------: |
+| Sapphire           |    1    |     1      |
+| Ruby               |    2    |    1\*     |
+| Emerald            |    3    |     3      |
+| Fire Red           |    4    |     4      |
+| Leaf Green         |    5    |    4\*     |
+| Diamond            |   10    |     10     |
+| Pearl              |   11    |    10\*    |
+| Platinum           |   12    |     12     |
+| HeartGold          |    7    |     7      |
+| SoulSilver         |    8    |    7\*     |
+| White              |   20    |     20     |
+| Black              |   21    |     21     |
+| White 2            |   22    |     22     |
+| Black 2            |   23    |     23     |
+| X                  |   24    |     24     |
+| Y                  |   25    |     25     |
+| Alpha Sapphire     |   26    |     26     |
+| Omega Ruby         |   27    |     27     |
+| Sun                |   30    |     30     |
+| Moon               |   31    |     31     |
+| Ultra Sun          |   32    |     32     |
+| Ultra Moon         |   33    |     33     |
+| Let's Go, Pikachu! |   42    |     42     |
+| Let's Go, Eevee!   |   43    |     43     |
+| Sword              |   44    |     44     |
+| Shield             |   45    |     45     |
 
-\* - By content alone, Gen 4 saves from the same pair cannot be told apart from each other. This means that Pearl saves will have an `*argv[0]` equal to `10` (same as Diamond) and SoulSilver will have an `argv[2]` equal to `7` (same as HeartGold). The same applies for Fire Red and Leaf Green, and Ruby and Sapphire.
+\* - By content alone, Gen 3 and Gen 4 saves from the same pair cannot be told apart from each other. This means that Pearl saves will have an `*argv[0]` equal to `10` (same as Diamond) and SoulSilver will have an `argv[2]` equal to `7` (same as HeartGold). The same applies for Fire Red and Leaf Green, and Ruby and Sapphire.
 
 
 ## General Enums and Structs
