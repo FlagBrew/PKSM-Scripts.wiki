@@ -138,6 +138,7 @@ For Generation 8 saves, the value to use for `off1` is the value in the **Value 
 | PlayTime       | `0x8cbbfd90` |
 | Status         | `0xf25c070e` |
 
+> These are a small sample of block keys reported by PKHeX. If you wish to edit a block not listed here, just use the block key from PKHeX.
 
 ### Named Values
 Along with the above functions, PKSM provides another for accessing certain "named" values from the save
