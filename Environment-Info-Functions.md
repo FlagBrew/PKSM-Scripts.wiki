@@ -68,6 +68,16 @@ Used to test whether certain values are valid for the loaded save.
 - `0` should *not* be used for `value`. While it is valid for some `field`s, in those cases it corresponds to "none" which is pointless to check for being valid.
 
 
+```c
+int max_pp(enum Generation gen, int move, int ppUps);
+```
+Check the maximum legal PP of a move.
+
+- `enum Generation gen`: Generation of game to check move's PP
+- `int move`: Move's index number. You can get a move's index from the line number in [this list (Eng)](https://github.com/FlagBrew/PKSM-Core/blob/master/strings/eng/moves.txt) that the move is found on and subtract 1
+- `int ppUps`: Number of PP Ups to account for
+
+
 ## Bank Info
 ```c
 int bank_get_size();

@@ -35,7 +35,7 @@ int gui_menu_6x5(char* question, int options, char** labels, struct pkx* pokemon
 ```
 `gui_menu_6x5` brings up a grid of Pokémon sprites for the user to choose from.
 - `char* question`: Text shown on the bottom screen. Newlines (`\n`) are allowed
-- `int options`: Total number of options to be displayed to the user
+- `int options`: Total number of options to be displayed to the user. If this exceeds the number of cells in the menu, the GUI will span multiple pages. Pages can be traversed using the d-pad or the `R`/`L` buttons.
 - `char** labels`: Array of strings to use as text labels for the options
 - `enum Generation generation`: Which generation of species info and sprites should be used in the display (some species have different forms in different generations, like Pikachu)
 - `struct pkx* pokemon`: Array of `pkx` structs
@@ -56,7 +56,7 @@ struct pkx {
 int gui_menu_20x2(char* question, int options, char** labels);
 ```
 - `char* question`: Text shown on the bottom screen. Newlines (`\n`) are allowed
-- `int options`: Total number of options to be displayed to the user
+- `int options`: Total number of options to be displayed to the user. If this exceeds the number of cells in the menu, the GUI will span multiple pages. Pages can be traversed using the d-pad or the `R`/`L` buttons.
 - `char** labels`: Array of strings to use as text labels for the options
 
 ![gui_menu_20x2](https://i.imgur.com/XrLOjRo.png)

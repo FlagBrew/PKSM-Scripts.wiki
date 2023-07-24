@@ -27,36 +27,49 @@ Feel free to remove any of the variable declarations you don't need, or use diff
 - `argv`
     - `*argv[0]` save's game version (game's index number as found in a Pokémon's *source/origin game* field)
 
-| Game               | Version | `*argv[0]` |
-| ------------------ | :-----: | :--------: |
-| Sapphire           |    1    |     1      |
-| Ruby               |    2    |    1\*     |
-| Emerald            |    3    |     3      |
-| Fire Red           |    4    |     4      |
-| Leaf Green         |    5    |    4\*     |
-| Diamond            |   10    |     10     |
-| Pearl              |   11    |    10\*    |
-| Platinum           |   12    |     12     |
-| HeartGold          |    7    |     7      |
-| SoulSilver         |    8    |    7\*     |
-| White              |   20    |     20     |
-| Black              |   21    |     21     |
-| White 2            |   22    |     22     |
-| Black 2            |   23    |     23     |
-| X                  |   24    |     24     |
-| Y                  |   25    |     25     |
-| Alpha Sapphire     |   26    |     26     |
-| Omega Ruby         |   27    |     27     |
-| Sun                |   30    |     30     |
-| Moon               |   31    |     31     |
-| Ultra Sun          |   32    |     32     |
-| Ultra Moon         |   33    |     33     |
-| Let's Go, Pikachu! |   42    |     42     |
-| Let's Go, Eevee!   |   43    |     43     |
-| Sword              |   44    |     44     |
-| Shield             |   45    |     45     |
+| Game                      | Version | `*argv[0]` |
+| ------------------------- | :-----: | :--------: |
+| Sapphire                  |    1    |     1      |
+| Ruby                      |    2    |    1\*     |
+| Emerald                   |    3    |     3      |
+| Fire Red                  |    4    |     4      |
+| Leaf Green                |    5    |    4\*     |
+| Diamond                   |   10    |     10     |
+| Pearl                     |   11    |    10\*    |
+| Platinum                  |   12    |     12     |
+| HeartGold                 |    7    |     7      |
+| SoulSilver                |    8    |    7\*     |
+| White                     |   20    |     20     |
+| Black                     |   21    |     21     |
+| White 2                   |   22    |     22     |
+| Black 2                   |   23    |     23     |
+| X                         |   24    |     24     |
+| Y                         |   25    |     25     |
+| Alpha Sapphire            |   26    |     26     |
+| Omega Ruby                |   27    |     27     |
+| Sun                       |   30    |     30     |
+| Moon                      |   31    |     31     |
+| Ultra Sun                 |   32    |     32     |
+| Ultra Moon                |   33    |     33     |
+| Red (VC)                  |   35    |    35\*    |
+| Green (JP VC) / Blue (VC) |   36    |    35\*    |
+| Blue (JP VC)              |   37    |    35\*    |
+| Yellow (VC)               |   38    |     38     |
+| Gold (VC)                 |   39    |    39\*    |
+| Silver (VC)               |   40    |    39\*    |
+| Crystal (VC)              |   41    |     41     |
+| Let's Go, Pikachu!        |   42    |     42     |
+| Let's Go, Eevee!          |   43    |     43     |
+| Sword                     |   44    |     44     |
+| Shield                    |   45    |     45     |
 
-\* - By content alone, Gen 3 and Gen 4 saves from the same pair cannot be told apart from each other. This means that Pearl saves will have an `*argv[0]` equal to `10` (same as Diamond) and SoulSilver will have an `argv[2]` equal to `7` (same as HeartGold). The same applies for Fire Red and Leaf Green, and Ruby and Sapphire.
+\* - Save files from game pairs prior to Gen 5 cannot be told apart from each other by their content alone. Each of the following `*argv[0]` values will apply for the save files of multiple different games:
+- `1`: Ruby and Sapphire
+- `4`: Fire Red and Leaf Green
+- `7`: HeartGold and SoulSilver
+- `10`: Diamond and Pearl
+- `35`: Red (VC), Green (JP VC), Blue (VC), and Blue (JP VC)
+- `39`: Gold (VC) and Silver (VC)
 
 
 ## General Enums and Structs

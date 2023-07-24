@@ -1,4 +1,4 @@
-## Getting PKXs
+## Retrieving PKXs
 ```c
 void party_get_pkx(char* data, int slot);
 ```
@@ -87,6 +87,12 @@ A variadic function that takes arguments with differing types based on the PKX_F
     - `PP`: Requests two integers. The first is the index of the move you want to change (0-3), the second is the value that you wish to set it to.
     - `PP_UPS`: Requests two integers. The first is the index of the move you want to change (0-3), the second is the value that you wish to set it to.
     - `POKERUS`: Requests two integers. The first is the Pokérus strain, the second is the amount of days left before Pokérus is no longer spreadable
+    - `MET_DAY`: Requests a single `int` from 1-31
+    - `MET_MONTH`: Requests a single `int` from 1-12
+    - `MET_YEAR`: Requests a single `int` from 2000-2255
+    - `EGG_DAY`: Requests a single `int` from 0-31
+    - `EGG_MONTH`: Requests a single `int` from 0-12
+    - `EGG_YEAR`: Requests a single `int` from 2000-2255
 
 
 ```c
@@ -114,6 +120,12 @@ Another variadic function. This will get values out of a PKX_Field, returning th
     - `MOVE`: Requests a single integer argument and returns the corresponding move ID. Zero means no move is present in that move slot.
     - `PP`: Requests a single integer argument and returns the corresponding move's PP.
     - `PP_UPS`: Requests a single integer argument and returns the corresponding move's amount of PP Ups used.
+    - `MET_DAY`: Returns a single `int` from 1-31
+    - `MET_MONTH`: Returns a single `int` from 1-12
+    - `MET_YEAR`: Returns a single `int` from 2000-2255
+    - `EGG_DAY`: Returns a single `int` from 0-31
+    - `EGG_MONTH`: Returns a single `int` from 0-12
+    - `EGG_YEAR`: Returns a single `int` from 2000-2255
 
 
 ```c
